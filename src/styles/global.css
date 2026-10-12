@@ -113,41 +113,6 @@
   }
 }
 
-@layer components {
-  .burn-glow,
-  .burn-tint {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    --r: var(--burn-r, 0px);
-  }
-
-  /* Ember haze on the black */
-  .burn-glow {
-    mix-blend-mode: screen;
-    background: radial-gradient(
-      circle,
-      rgba(255, 150, 40, 0.2) 0,
-      rgba(255, 70, 10, 0.1) calc(var(--r) * 0.6),
-      transparent var(--r)
-    );
-  }
-
-  /* Multiply: white content takes the flame colour, white outside the front leaves it untouched */
-  .burn-tint {
-    mix-blend-mode: multiply;
-    background: radial-gradient(
-      circle,
-      #ffffff 0,
-      #ffe08a calc(var(--r) * 0.25),
-      #ff9a1f calc(var(--r) * 0.5),
-      #e0301e calc(var(--r) * 0.78),
-      #3a0808 calc(var(--r) * 0.95),
-      #ffffff var(--r)
-    );
-  }
-}
-
 @layer utilities {
   .quirky-underline {
     position: relative;
