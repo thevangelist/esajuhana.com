@@ -10,8 +10,6 @@ const ApplicationJourney = lazy(
   () => import('./components/journey/ApplicationJourney')
 )
 
-const AstroPage = lazy(() => import('./components/astro/AstroPage'))
-
 const applications: Record<string, ApplicationTarget> = {
   [linearApplication.slug]: linearApplication,
 }
@@ -34,17 +32,9 @@ function App(): JSX.Element {
     )
   }
 
-  const isSideQuests = hash === 'side-quests'
-
   return (
-    <Layout animated={!isSideQuests}>
-      {isSideQuests ? (
-        <Suspense fallback={null}>
-          <AstroPage />
-        </Suspense>
-      ) : (
-        <Showcase />
-      )}
+    <Layout>
+      <Showcase />
       <Footer />
     </Layout>
   )

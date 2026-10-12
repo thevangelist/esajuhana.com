@@ -28,12 +28,6 @@ export default function Footer() {
             X
           </a>
           <a
-            href="#side-quests"
-            className="text-sm font-medium text-zinc-400 transition-colors duration-200 hover:text-zinc-50"
-          >
-            Side quests
-          </a>
-          <a
             href="#"
             className="text-sm font-medium text-zinc-400 transition-colors duration-200 hover:text-zinc-50"
           >
