@@ -1,38 +1,45 @@
+@import "./tokens.css";
 @import "tailwindcss";
 
-@theme {
-  --font-family-sans: 'Red Hat Display', system-ui, sans-serif;
+@theme inline {
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
 
-  /* Blacked-out monochrome scale (Linear-ish) */
-  --color-zinc-50: #f7f8f8;
-  --color-zinc-100: #e6e7e8;
-  --color-zinc-200: #c4c6c9;
-  --color-zinc-400: #8a8f98;
-  --color-zinc-500: #62666d;
-  --color-zinc-600: #3f4248;
-  --color-zinc-900: #08090a;
+  /* dembrandt tokens mapped onto the zinc scale the components already use */
+  --color-zinc-50: var(--text-primary);
+  --color-zinc-100: var(--foreground);
+  --color-zinc-200: #b5c3cb;
+  --color-zinc-300: #9eaebb;
+  --color-zinc-400: var(--text-secondary);
+  --color-zinc-500: var(--text-tertiary);
+  --color-zinc-600: #4a5564;
+  --color-zinc-700: var(--border-hover);
+  --color-zinc-800: var(--border);
+  --color-zinc-900: var(--surface);
+  --color-black: var(--background);
 
-  /* Accents collapsed to monochrome — no colour anywhere */
-  --color-purple-500: #f7f8f8;
-  --color-purple-600: #e6e7e8;
-  --color-yellow-400: #f7f8f8;
-  --color-yellow-500: #e6e7e8;
+  /* Accents stay monochrome — this is esajuhana.com, not dembrandt */
+  --color-purple-500: var(--text-primary);
+  --color-purple-600: var(--foreground);
+  --color-yellow-400: var(--text-primary);
+  --color-yellow-500: var(--foreground);
 }
 
 @layer base {
   html {
-    background: #000000;
+    background: var(--background);
   }
 
   body {
     background:
       radial-gradient(120% 80% at 50% -10%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 55%),
-      #000000;
+      var(--background);
     background-attachment: fixed;
     color: var(--color-zinc-50);
     position: relative;
-    overflow: hidden;
-    height: 100vh;
+    isolation: isolate;
+    overflow-x: hidden;
+    min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -43,7 +50,7 @@
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 9999;
+    z-index: -1;
     opacity: 0.025;
     background-image:
       repeating-linear-gradient(0deg, transparent 0, transparent 1px, rgba(255, 255, 255, 0.5) 1px, rgba(255, 255, 255, 0.5) 2px),
@@ -106,6 +113,41 @@
   }
 }
 
+@layer components {
+  .burn-glow,
+  .burn-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --r: var(--burn-r, 0px);
+  }
+
+  /* Ember haze on the black */
+  .burn-glow {
+    mix-blend-mode: screen;
+    background: radial-gradient(
+      circle,
+      rgba(255, 150, 40, 0.2) 0,
+      rgba(255, 70, 10, 0.1) calc(var(--r) * 0.6),
+      transparent var(--r)
+    );
+  }
+
+  /* Multiply: white content takes the flame colour, white outside the front leaves it untouched */
+  .burn-tint {
+    mix-blend-mode: multiply;
+    background: radial-gradient(
+      circle,
+      #ffffff 0,
+      #ffe08a calc(var(--r) * 0.25),
+      #ff9a1f calc(var(--r) * 0.5),
+      #e0301e calc(var(--r) * 0.78),
+      #3a0808 calc(var(--r) * 0.95),
+      #ffffff var(--r)
+    );
+  }
+}
+
 @layer utilities {
   .quirky-underline {
     position: relative;
@@ -125,10 +167,10 @@
 .journey-page {
   background: linear-gradient(
     to bottom,
-    #18181b 0%,
-    #0f0f10 30%,
-    #09090b 60%,
-    #000000 100%
+    var(--surface-elevated) 0%,
+    var(--surface) 30%,
+    var(--background) 60%,
+    var(--background) 100%
   );
   min-height: 100vh;
 }
