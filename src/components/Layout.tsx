@@ -2,9 +2,10 @@ import { ReactNode, useEffect, useRef } from 'react'
 
 interface LayoutProps {
   children: ReactNode
+  animated?: boolean
 }
 
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children, animated = true }: LayoutProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -47,14 +48,12 @@ export default function Layout({ children }: LayoutProps) {
     }
     window.addEventListener('mousemove', handleMouseMove)
 
-    let time = 0
+    let frame = 0
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      time += 0.01
 
-      // Smooth easing - lerp with 0.05 factor for very slow follow
-      mouseX += (targetMouseX - mouseX) * 0.05
-      mouseY += (targetMouseY - mouseY) * 0.05
+      mouseX += (targetMouseX - mouseX) * 0.25
+      mouseY += (targetMouseY - mouseY) * 0.25
 
       dots.forEach(dot => {
         const dx = mouseX - dot.x
@@ -72,24 +71,27 @@ export default function Layout({ children }: LayoutProps) {
         ctx.fill()
       })
 
-      requestAnimationFrame(animate)
+      frame = requestAnimationFrame(animate)
     }
     animate()
 
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleMouseMove)
     }
-  }, [])
+  }, [animated])
 
   return (
     <div className="min-h-screen flex flex-col text-zinc-100 relative">
-      <canvas
-        ref={canvasRef}
-        className="fixed inset-0 pointer-events-none"
-        style={{ zIndex: 0 }}
-      />
-      <div className="relative flex min-h-screen flex-col" style={{ zIndex: 1 }}>
+      {animated && (
+        <canvas
+          ref={canvasRef}
+          className="fixed inset-0 pointer-events-none"
+          style={{ zIndex: 0 }}
+        />
+      )}
+      <div className="relative flex min-h-screen flex-col">
         {children}
       </div>
     </div>
