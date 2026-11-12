@@ -27,12 +27,6 @@ export default function Footer() {
           >
             X
           </a>
-          <a
-            href="#"
-            className="text-sm font-medium text-zinc-400 transition-colors duration-200 hover:text-zinc-50"
-          >
-            {new Date().getFullYear()}
-          </a>
         </div>
       </div>
     </footer>
