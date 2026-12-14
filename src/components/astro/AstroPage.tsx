@@ -58,9 +58,15 @@ function AstroFigure({ photo }: { photo: AstroPhoto }): JSX.Element {
           <a
             href={`#${photo.slug}`}
             title={`Link to ${photo.title}`}
-            className="hover:text-zinc-300"
+            className="group/anchor hover:text-zinc-300"
           >
             {photo.title}
+            <span
+              aria-hidden="true"
+              className="ml-2 font-normal text-zinc-600 transition-colors group-hover/anchor:text-zinc-300"
+            >
+              #
+            </span>
           </a>
         </h3>
         <ul className="mt-2 space-y-0.5 text-sm leading-relaxed text-zinc-400">

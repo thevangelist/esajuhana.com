@@ -39,9 +39,6 @@ export default function Showcase(): JSX.Element {
             generate DESIGN.md in seconds and run it like CI/CD with Claude
             Code, Cursor, v0 or Figma Make.
           </p>
-          <span className="text-lg font-medium text-zinc-400 transition-colors group-hover:text-zinc-50 md:text-xl">
-            dembrandt.com
-          </span>
         </a>
 
         <a
