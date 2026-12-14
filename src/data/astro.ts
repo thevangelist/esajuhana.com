@@ -22,6 +22,11 @@ export const astroPhotos: AstroPhoto[] = [
         src: '/astro/comet-bok.png',
         alt: 'Comet coma in the centre, stars drawn into short trails by its motion',
       },
+      {
+        label: 'Orbit',
+        src: '/astro/comet-bok-orbit.png',
+        alt: 'Orbit of comet Bok in the inner solar system, steeply inclined to the planets, near perihelion',
+      },
     ],
     alt: 'Animation: a small comet moves slowly past fixed stars over 23 minutes',
     specs: [
@@ -44,6 +49,11 @@ export const astroPhotos: AstroPhoto[] = [
         label: 'Isophotes',
         src: '/astro/comet-161p-isophotes.png',
         alt: 'Contour bands of equal brightness around the comet nucleus',
+      },
+      {
+        label: 'Single frame',
+        src: '/astro/comet-161p-single.png',
+        alt: 'One unprocessed 30 second black and white frame: faint round coma among sharp stars',
       },
     ],
     specs: [
