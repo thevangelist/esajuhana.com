@@ -56,7 +56,7 @@ function AstroFigure({ photo }: { photo: AstroPhoto }): JSX.Element {
       <figcaption className="mt-4 pb-1 text-center [text-wrap:balance]">
         <h3 className="text-xl md:text-2xl font-semibold text-zinc-50">
           <a
-            href={`#astrophoto/${photo.slug}`}
+            href={`#${photo.slug}`}
             title={`Link to ${photo.title}`}
             className="hover:text-zinc-300"
           >
@@ -95,28 +95,6 @@ export default function AstroPage({
       document.title = originalTitle
     }
   }, [anchor])
-
-  useEffect(() => {
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ImageGallery',
-      name: 'Astrophoto',
-      url: 'https://esajuhana.com/#astrophoto',
-      author: { '@id': 'https://esajuhana.com/#person' },
-      image: astroPhotos.map((photo) => ({
-        '@type': 'ImageObject',
-        name: photo.title,
-        contentUrl: `https://esajuhana.com${photo.src}`,
-        description: photo.alt,
-        dateCreated: photo.specs[0].slice(0, 10),
-        creator: { '@id': 'https://esajuhana.com/#person' },
-      })),
-    })
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
 
   useEffect(() => {
     if (anchor) document.getElementById(anchor)?.scrollIntoView()

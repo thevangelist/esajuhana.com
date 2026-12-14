@@ -33,8 +33,12 @@ function App(): JSX.Element {
     )
   }
 
-  const [route, anchor] = hash.split('/')
-  const isAstro = route === 'astrophoto'
+  if (hash.startsWith('astrophoto')) {
+    const anchor = hash.split('/')[1]
+    window.location.replace(`/astrophoto/${anchor ? `#${anchor}` : ''}`)
+  }
+  const isAstro = window.location.pathname.startsWith('/astrophoto')
+  const anchor = isAstro ? hash : undefined
 
   return (
     <Layout>

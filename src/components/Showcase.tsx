@@ -45,7 +45,7 @@ export default function Showcase(): JSX.Element {
         </a>
 
         <a
-          href="#astrophoto"
+          href="/astrophoto/"
           title="Astrophoto"
           className={`${tile} flex flex-col gap-4 md:row-span-2`}
         >
