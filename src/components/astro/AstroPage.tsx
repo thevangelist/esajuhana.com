@@ -13,7 +13,7 @@ function AstroFigure({ photo }: { photo: AstroPhoto }): JSX.Element {
   return (
     <figure
       id={photo.slug}
-      className="scroll-mt-8 rounded-2xl bg-gradient-to-b from-black to-zinc-800/70 p-4 pb-6 sm:p-5 sm:pb-7"
+      className="relative scroll-mt-8 rounded-2xl bg-gradient-to-b from-black to-zinc-800/70 p-4 pb-6 sm:p-5 sm:pb-7"
     >
       <img
         src={image.src}
@@ -55,19 +55,7 @@ function AstroFigure({ photo }: { photo: AstroPhoto }): JSX.Element {
       )}
       <figcaption className="mt-4 pb-1 text-center [text-wrap:balance]">
         <h3 className="text-xl md:text-2xl font-semibold text-zinc-50">
-          <a
-            href={`#${photo.slug}`}
-            title={`Link to ${photo.title}`}
-            className="group/anchor hover:text-zinc-300"
-          >
-            {photo.title}
-            <span
-              aria-hidden="true"
-              className="ml-2 font-normal text-zinc-600 transition-colors group-hover/anchor:text-zinc-300"
-            >
-              #
-            </span>
-          </a>
+          {photo.title}
         </h3>
         <ul className="mt-2 space-y-0.5 text-sm leading-relaxed text-zinc-400">
           {photo.specs.map((line) => (
@@ -84,6 +72,14 @@ function AstroFigure({ photo }: { photo: AstroPhoto }): JSX.Element {
           ))}
         </ul>
       </figcaption>
+      <a
+        href={`#${photo.slug}`}
+        title={`Link to ${photo.title}`}
+        aria-label={`Link to ${photo.title}`}
+        className="absolute bottom-3 right-4 text-lg text-zinc-600 transition-colors hover:text-zinc-200 sm:bottom-4 sm:right-5"
+      >
+        #
+      </a>
     </figure>
   )
 }
