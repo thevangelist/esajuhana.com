@@ -4,11 +4,12 @@ import { linearApplication } from './data/applications/linear'
 import type { ApplicationTarget } from './types/journey'
 import Layout from './components/Layout'
 import Showcase from './components/Showcase'
-import Footer from './components/Footer'
 
 const ApplicationJourney = lazy(
   () => import('./components/journey/ApplicationJourney')
 )
+
+const AstroPage = lazy(() => import('./components/astro/AstroPage'))
 
 const applications: Record<string, ApplicationTarget> = {
   [linearApplication.slug]: linearApplication,
@@ -32,10 +33,18 @@ function App(): JSX.Element {
     )
   }
 
+  const [route, anchor] = hash.split('/')
+  const isAstro = route === 'astrophoto'
+
   return (
     <Layout>
-      <Showcase />
-      <Footer />
+      {isAstro ? (
+        <Suspense fallback={null}>
+          <AstroPage anchor={anchor} />
+        </Suspense>
+      ) : (
+        <Showcase />
+      )}
     </Layout>
   )
 }
