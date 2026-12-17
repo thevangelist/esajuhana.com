@@ -24,7 +24,7 @@ export default function Showcase(): JSX.Element {
           href="https://dembrandt.com"
           target="_blank"
           rel="noopener noreferrer"
-          title="Dembrandt, design intelligence platform"
+          title="Dembrandt"
           className={`${tile} flex flex-col justify-between gap-10 p-8 md:col-span-2 md:row-span-2 md:p-10`}
         >
           <img
@@ -35,9 +35,8 @@ export default function Showcase(): JSX.Element {
             className="h-9 w-auto self-start md:h-12"
           />
           <p className="text-lg font-medium leading-snug text-zinc-200 text-balance md:text-2xl">
-            Design intelligence platform. Extract Design Systems from any URL,
-            generate DESIGN.md in seconds and run it like CI/CD with Claude
-            Code, Cursor, v0 or Figma Make.
+            Extract any website&apos;s design system in one command. Enforce it
+            in CI. Works with Claude Code, Cursor, v0 and Figma Make.
           </p>
         </a>
 
